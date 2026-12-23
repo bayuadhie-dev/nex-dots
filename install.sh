@@ -7,7 +7,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 config="${XDG_CONFIG_HOME:-$HOME/.config}"
 
 need="hyprland hypridle quickshell qt6-5compat qt6-multimedia qt6-svg kitty cliphist wl-clipboard grim slurp cava gpu-screen-recorder brightnessctl playerctl
-networkmanager bluez bluez-utils wireplumber pipewire-pulse upower power-profiles-daemon libnotify fd jq git zip imagemagick ffmpeg python python-pillow python-evdev
+networkmanager bluez bluez-utils wireplumber pipewire-pulse upower power-profiles-daemon libnotify fd jq git zip imagemagick ffmpeg python python-pillow
 mate-polkit papirus-icon-theme ttf-material-symbols-variable ttf-jetbrains-mono"
 if [ "$1" != "--no-packages" ]; then
     # tuned-ppd and the like already speak for power-profiles-daemon
