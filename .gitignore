@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+/hypr/.test.lua
+.qmlls.ini

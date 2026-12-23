@@ -1,0 +1,206 @@
+diff --git a/hyprbars/barDeco.cpp b/hyprbars/barDeco.cpp
+index 218b809..b38913a 100644
+--- a/hyprbars/barDeco.cpp
++++ b/hyprbars/barDeco.cpp
+@@ -159,7 +159,8 @@ void CHyprBar::onTouchUp(Event::SCallbackInfo& info, ITouch::SUpEvent e) {
+ 
+ void CHyprBar::onMouseMove(Vector2D coords) {
+     // ensure proper redraws of button icons on hover when using hardware cursors
+-    if (g_pGlobalState->config.iconOnHover->value())
++    // (also needed for the hover circle)
++    if (g_pGlobalState->config.iconOnHover->value() || g_pGlobalState->config.buttonHoverColor->value() > 0 || !g_pGlobalState->config.onButtonHover->value().empty())
+         damageOnButtonHover();
+ 
+     // buttons_on_hover: the buttons only exist while the cursor is over the bar,
+@@ -193,6 +194,8 @@ void CHyprBar::onTouchMove(Event::SCallbackInfo& info, ITouch::SMotionEvent e) {
+ 
+         g_layoutManager->beginDragTarget(m_pWindow.lock()->layoutTarget(), MBIND_MOVE);
+         m_bDraggingThis = true;
++        if (const auto CMD = g_pGlobalState->config.onDragStart->value(); !CMD.empty())
++            Config::Supplementary::executor()->spawn(CMD);
+     }
+ }
+ 
+@@ -314,6 +317,8 @@ void CHyprBar::handleUpEvent(Event::SCallbackInfo& info) {
+     if (m_bDraggingThis) {
+         g_layoutManager->endDragTarget();
+         m_bDraggingThis = false;
++        if (const auto CMD = g_pGlobalState->config.onDragEnd->value(); !CMD.empty())
++            Config::Supplementary::executor()->spawn(CMD);
+         if (m_bTouchEv)
+             (void)Config::Actions::floatWindow(Config::Actions::eTogglableAction::TOGGLE_ACTION_DISABLE);
+ 
+@@ -328,6 +333,8 @@ void CHyprBar::handleUpEvent(Event::SCallbackInfo& info) {
+ void CHyprBar::handleMovement() {
+     g_layoutManager->beginDragTarget(m_pWindow.lock()->layoutTarget(), MBIND_MOVE);
+     m_bDraggingThis = true;
++    if (const auto CMD = g_pGlobalState->config.onDragStart->value(); !CMD.empty())
++        Config::Supplementary::executor()->spawn(CMD);
+     LOG(Log::DEBUG, "[hyprbars] Dragging initiated on {:x}", (uintptr_t)m_pWindow.lock().get());
+     return;
+ }
+@@ -409,21 +416,64 @@ void CHyprBar::renderBarButtons(Render::CRenderContext& ctx, CBox* barBox, const
+     const auto visibleCount    = getVisibleButtonCount(BARBUTTONPADDING, BARPADDING, Vector2D{barBox->w, barBox->h}, scale);
+     const bool INVALIDATEICONS = m_bButtonsDirty || m_bWindowSizeChanged;
+ 
+-    int        offset = BARPADDING * scale;
++    const bool PILL       = g_pGlobalState->config.buttonsPill->value();
++    const auto HOVERCOLOR = g_pGlobalState->config.buttonHoverColor->value();
++    const auto HEIGHT     = g_pGlobalState->config.barHeight->value();
++    const auto COORDS     = cursorRelativeToBar();
++
++    // one pill behind every visible button, in the first button's colour
++    if (PILL && visibleCount > 0) {
++        double left = 1e9, right = -1e9, maxSize = 0;
++        int    off  = BARPADDING * scale;
++        for (size_t i = 0; i < visibleCount; ++i) {
++            const auto sz = g_pGlobalState->buttons[i].size * scale;
++            const auto x  = barBox->x + (BUTTONSRIGHT ? barBox->w - off - sz : off);
++            left          = std::min(left, (double)x);
++            right         = std::max(right, (double)(x + sz));
++            maxSize       = std::max(maxSize, (double)sz);
++            off += BARBUTTONPADDING * scale + sz;
++        }
++        const double pad  = 3.0 * scale;
++        auto         pcol = g_pGlobalState->buttons[0].bgcol;
++        if (INACTIVECOLOR > 0 && !m_bWindowHasFocus)
++            pcol = configColor(INACTIVECOLOR);
++        pcol.a *= a;
++        CBox pill = {left - pad, barBox->y + (barBox->h - maxSize) / 2.0 - pad, right - left + pad * 2, maxSize + pad * 2};
++        pill.round();
++        g_pHyprOpenGL->renderRect(ctx, pill, pcol, {.round = sc<int>(std::round(pill.h / 2.0)), .roundingPower = 2.F});
++    }
++
++    int        offset        = BARPADDING * scale;
++    float      noScaleOffset = BARPADDING;
+     for (size_t i = 0; i < visibleCount; ++i) {
+         auto&      button           = g_pGlobalState->buttons[i];
+         const auto scaledButtonSize = button.size * scale;
+         const auto scaledButtonsPad = BARBUTTONPADDING * scale;
+ 
++        // is the cursor over this button? (same hit box as the click handling)
++        const auto BARBUF  = Vector2D{assignedBoxGlobal().w, sc<double>(HEIGHT)};
++        Vector2D   hitPos  = Vector2D{(BUTTONSRIGHT ? BARBUF.x - BARBUTTONPADDING - button.size - noScaleOffset : noScaleOffset), (BARBUF.y - button.size) / 2.0}.floor();
++        const bool HOVERED = VECINRECT(COORDS, hitPos.x, hitPos.y, hitPos.x + button.size + BARBUTTONPADDING, hitPos.y + button.size);
++        noScaleOffset += BARBUTTONPADDING + button.size;
++
+         auto       color = button.bgcol;
++        if (PILL)
++            color = CHyprColor(0, 0, 0, 0); // the pill is the background; only hover draws here
++        if (HOVERED && HOVERCOLOR > 0)
++            color = configColor(HOVERCOLOR);
+ 
+         if (INACTIVECOLOR > 0) {
+-            color = m_bWindowHasFocus ? color : configColor(INACTIVECOLOR);
++            if (!PILL && !HOVERED)
++                color = m_bWindowHasFocus ? color : configColor(INACTIVECOLOR);
+             if (INVALIDATEICONS && button.userfg && button.iconTex)
+                 button.iconTex = nullptr;
+         }
+ 
+         color.a *= a;
++        if (color.a <= 0.001) {
++            offset += scaledButtonsPad + scaledButtonSize;
++            continue;
++        }
+ 
+         CBox buttonBox = {barBox->x + (BUTTONSRIGHT ? barBox->w - offset - scaledButtonSize : offset), barBox->y + (barBox->h - scaledButtonSize) / 2.0, scaledButtonSize,
+                           scaledButtonSize};
+@@ -757,6 +807,10 @@ void CHyprBar::damageOnButtonHover() {
+     float      offset = BARPADDING;
+ 
+     const auto COORDS = cursorRelativeToBar();
++    const auto HOVERCMD = g_pGlobalState->config.onButtonHover->value();
++    const auto HOVERIDX = g_pGlobalState->config.hoverButtonIndex->value();
++    int        hoveredIdx = -1;
++    int        idx        = 0;
+ 
+     for (auto& b : g_pGlobalState->buttons) {
+         const auto BARBUF     = Vector2D{assignedBoxGlobal().w, sc<double>(HEIGHT)};
+@@ -768,7 +822,18 @@ void CHyprBar::damageOnButtonHover() {
+             m_bButtonHovered = hover;
+             damageEntire();
+         }
++        if (hover)
++            hoveredIdx = idx;
+ 
+         offset += BARBUTTONPADDING + b.size;
++        idx++;
++    }
++
++    // cursor just entered the hover button -> run the command once
++    if (hoveredIdx != m_iHoverCmdButton) {
++        m_iHoverCmdButton = hoveredIdx;
++        const auto PWINDOW = m_pWindow.lock();
++        if (hoveredIdx == HOVERIDX && !HOVERCMD.empty() && PWINDOW)
++            Config::Supplementary::executor()->spawn(std::format("{} 0x{:x}", HOVERCMD, (uintptr_t)PWINDOW.get()));
+     }
+ }
+diff --git a/hyprbars/barDeco.hpp b/hyprbars/barDeco.hpp
+index 5b6a35e..9d35923 100644
+--- a/hyprbars/barDeco.hpp
++++ b/hyprbars/barDeco.hpp
+@@ -67,6 +67,7 @@ class CHyprBar : public IHyprWindowDecoration {
+     bool                       m_hidden             = false;
+     bool                       m_bTitleColorChanged = false;
+     bool                       m_bButtonHovered     = false;
++    int                        m_iHoverCmdButton    = -1;   // last button that ran on_button_hover
+     bool                       m_bBarHovered        = false;
+     bool                       m_bLastEnabledState  = false;
+     bool                       m_bWindowHasFocus    = false;
+diff --git a/hyprbars/globals.hpp b/hyprbars/globals.hpp
+index 2911644..c5d6d85 100644
+--- a/hyprbars/globals.hpp
++++ b/hyprbars/globals.hpp
+@@ -33,14 +33,14 @@ struct SGlobalState {
+     uint32_t                  titleColorRuleIdx = 0;
+ 
+     struct {
+-        SP<Config::Values::CColorValue>      barColor, textColor, inactiveButtonColor;
++        SP<Config::Values::CColorValue>      barColor, textColor, inactiveButtonColor, buttonHoverColor;
+         SP<Config::Values::CIntValue>        barHeight;
+         SP<Config::Values::CIntValue>        barTextSize;
+         SP<Config::Values::CFontWeightValue> barTextWeight;
+         SP<Config::Values::CIntValue>        barPadding;
+-        SP<Config::Values::CIntValue>        barButtonPadding;
+-        SP<Config::Values::CBoolValue>       barBlur, barTitleEnabled, barPartOfWindow, barPrecedenceOverBorder, enabled, iconOnHover, buttonsOnHover;
+-        SP<Config::Values::CStringValue>     barTextFont, barTextAlign, barButtonsAlignment, onDoubleClick;
++        SP<Config::Values::CIntValue>        barButtonPadding, hoverButtonIndex;
++        SP<Config::Values::CBoolValue>       barBlur, barTitleEnabled, barPartOfWindow, barPrecedenceOverBorder, enabled, iconOnHover, buttonsOnHover, buttonsPill;
++        SP<Config::Values::CStringValue>     barTextFont, barTextAlign, barButtonsAlignment, onDoubleClick, onButtonHover, onDragStart, onDragEnd;
+     } config;
+ };
+ 
+diff --git a/hyprbars/main.cpp b/hyprbars/main.cpp
+index 3d88b57..9d9f682 100644
+--- a/hyprbars/main.cpp
++++ b/hyprbars/main.cpp
+@@ -193,6 +193,15 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
+     g_pGlobalState->config.barButtonPadding    = makeShared<Config::Values::CIntValue>("plugin:hyprbars:bar_button_padding", "Padding of the bar buttons", 5);
+     g_pGlobalState->config.enabled             = makeShared<Config::Values::CBoolValue>("plugin:hyprbars:enabled", "Whether bars are enabled", true);
+     g_pGlobalState->config.iconOnHover         = makeShared<Config::Values::CBoolValue>("plugin:hyprbars:icon_on_hover", "Whether to use an icon on hover of the buttons", false);
++    // one rounded pill behind all buttons, and a tinted circle under the hovered one
++    g_pGlobalState->config.buttonsPill      = makeShared<Config::Values::CBoolValue>("plugin:hyprbars:buttons_pill", "Draw the buttons on one shared pill (the first button's colour)", false);
++    g_pGlobalState->config.buttonHoverColor = makeShared<Config::Values::CColorValue>("plugin:hyprbars:button_hover_color", "Circle under the hovered button. 0 means none", 0x00000000);
++    // run a command when the cursor enters one button (Snap Layouts on □); the window address is appended
++    g_pGlobalState->config.onButtonHover    = makeShared<Config::Values::CStringValue>("plugin:hyprbars:on_button_hover", "Command run when the cursor enters the hover button", "");
++    g_pGlobalState->config.hoverButtonIndex = makeShared<Config::Values::CIntValue>("plugin:hyprbars:hover_button_index", "Which button (0 = first added) runs on_button_hover", 1);
++    // the bar swallows its own press/release, so tell the outside world when a title-bar drag starts and ends
++    g_pGlobalState->config.onDragStart      = makeShared<Config::Values::CStringValue>("plugin:hyprbars:on_drag_start", "Command run when a title-bar drag starts", "");
++    g_pGlobalState->config.onDragEnd        = makeShared<Config::Values::CStringValue>("plugin:hyprbars:on_drag_end", "Command run when a title-bar drag ends", "");
+     g_pGlobalState->config.buttonsOnHover      = makeShared<Config::Values::CBoolValue>(
+         "plugin:hyprbars:buttons_on_hover", "Whether the buttons are only drawn while the cursor is over the bar", false);
+     g_pGlobalState->config.onDoubleClick       = makeShared<Config::Values::CStringValue>("plugin:hyprbars:on_double_click", "Action to execute on double click of the bar", "");
+@@ -214,6 +223,12 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
+     HyprlandAPI::addConfigValueV2(PHANDLE, g_pGlobalState->config.barButtonPadding);
+     HyprlandAPI::addConfigValueV2(PHANDLE, g_pGlobalState->config.enabled);
+     HyprlandAPI::addConfigValueV2(PHANDLE, g_pGlobalState->config.iconOnHover);
++    HyprlandAPI::addConfigValueV2(PHANDLE, g_pGlobalState->config.buttonsPill);
++    HyprlandAPI::addConfigValueV2(PHANDLE, g_pGlobalState->config.buttonHoverColor);
++    HyprlandAPI::addConfigValueV2(PHANDLE, g_pGlobalState->config.onButtonHover);
++    HyprlandAPI::addConfigValueV2(PHANDLE, g_pGlobalState->config.hoverButtonIndex);
++    HyprlandAPI::addConfigValueV2(PHANDLE, g_pGlobalState->config.onDragStart);
++    HyprlandAPI::addConfigValueV2(PHANDLE, g_pGlobalState->config.onDragEnd);
+     HyprlandAPI::addConfigValueV2(PHANDLE, g_pGlobalState->config.buttonsOnHover);
+     HyprlandAPI::addConfigValueV2(PHANDLE, g_pGlobalState->config.onDoubleClick);
+ 
