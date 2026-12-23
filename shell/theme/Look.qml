@@ -259,7 +259,7 @@ window.background .sidebar-pane > * {
         watchChanges: true
         onFileChanged: reload()
         onAdapterUpdated: writeAdapter()
-        onLoadFailed: error => { if (error === FileViewError.FileNotFound) writeAdapter(); }
+        onLoadFailed: error => { if (error === FileViewError.FileNotFound) { writeAdapter(); Qt.callLater(root.applyWindowTheme); } }     // first start: apps follow too
 
         JsonAdapter {
             id: adapter

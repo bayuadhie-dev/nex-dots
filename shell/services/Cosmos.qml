@@ -18,6 +18,7 @@ Singleton {
     signal heard(var o)            // a line of the script
 
     function toggle() {
+        if (!open && !FirstVisit.pass("cosmos", "Lighting the stars", toggle)) return;
         if (!open) {
             screen = Quickshell.screens.find(q => q.name === Hyprland.focusedMonitor?.name)?.name ?? Quickshell.screens[0].name;
             GlobalStates.closeAll();

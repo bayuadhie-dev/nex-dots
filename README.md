@@ -2,6 +2,10 @@
 
 A desktop for Hyprland, drawn in dots. One Quickshell shell, black and white, with a taskbar, a notch and thirteen things you probably haven't seen on a desktop.
 
+![The desktop](media/desktop.webp)
+
+![A walk through Nexus, Metropolis, Atrium, Cosmos and Singularity](media/tour.webp)
+
 ## Only here
 
 | | Keys | |
@@ -20,10 +24,22 @@ A desktop for Hyprland, drawn in dots. One Quickshell shell, black and white, wi
 | **X-ray** | `SUPER + I` | What is behind each window: process, memory, files |
 | **Rewind** | `SUPER + T` | Your day, to scroll back through |
 
+| Nexus | Atrium |
+|---|---|
+| ![Nexus](media/nexus.webp) | ![Atrium](media/atrium.webp) |
+| **Metropolis** | **Cosmos** |
+| ![Metropolis](media/metropolis.webp) | ![Cosmos](media/cosmos.webp) |
+| **Singularity** | **Strata** |
+| ![Singularity](media/singularity.webp) | ![Strata](media/strata.webp) |
+| **X-ray** | **Rewind** |
+| ![X-ray](media/xray.webp) | ![Rewind](media/rewind.webp) |
+| **Notch** | **Lock screen** |
+| ![Notch](media/notch.webp) | ![Lock screen](media/lock.webp) |
+
 The **notch** shows music with lyrics, weather, messages you can answer, a pomodoro timer, reminders, screen time, a shelf for files, developer services and Claude Code.
 Around it: taskbar, app launcher, quick settings, calendar, notification centre, window snapping, Alt+Tab, task view, clipboard history, screenshots, screen recording, lock screen and a settings window.
 
-`SUPER + /` shows every shortcut.
+`SUPER + /` shows every shortcut. Atrium and Cosmos take up to half a minute the first time, while the graphics driver builds its shaders.
 
 ## Install
 
