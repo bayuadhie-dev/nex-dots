@@ -39,7 +39,7 @@ A desktop for Hyprland, drawn in dots. One Quickshell shell, black and white, wi
 The **notch** shows music with lyrics, weather, messages you can answer, a pomodoro timer, reminders, screen time, a shelf for files, developer services and Claude Code.
 Around it: taskbar, app launcher, quick settings, calendar, notification centre, window snapping, Alt+Tab, task view, clipboard history, screenshots, screen recording, lock screen and a settings window.
 
-`SUPER + /` shows every shortcut. Atrium and Cosmos take up to half a minute the first time, while the graphics driver builds its shaders.
+`SUPER + /` shows every shortcut. In the first minute after installing (and after a graphics driver update) Atrium and Cosmos may ask you to wait: the driver is still building their shaders. They open by themselves when it is done.
 
 ## Install
 

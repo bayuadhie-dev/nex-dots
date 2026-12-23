@@ -19,7 +19,7 @@ ShellRoot {
 
         Scope {
             // Services only start when something mentions them, and these have shortcuts of their own
-            readonly property var awake: [Settings.ready, HyprConfig.monitors, Lock.wanted, Launcher.query, Wallpaper.files, Screenshot.busy, Recorder.recording, NetNotify.ready,
+            readonly property var awake: [Warmup.started, Settings.ready, HyprConfig.monitors, Lock.wanted, Launcher.query, Wallpaper.files, Screenshot.busy, Recorder.recording, NetNotify.ready,
                 Rewind.ready, Xray.ready, Cutout.ready, Faders.ready, Beam.ready, Versus.ready, Strata.ready, Singularity.ready, Melt.ready, Atrium.ready,
                 Metropolis.ready, Cosmos.ready, Nexus.ready]
 

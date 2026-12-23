@@ -17,7 +17,7 @@ Singleton {
     property var view: null
 
     function toggle() {
-        if (!open && !FirstVisit.pass("atrium", "Building the hall", toggle)) return;
+        if (!open && !Warmup.pass("atrium", "Building the hall", toggle)) return;
         if (!open) {
             screen = Quickshell.screens.find(q => q.name === Hyprland.focusedMonitor?.name)?.name ?? Quickshell.screens[0].name;
             GlobalStates.closeAll();
