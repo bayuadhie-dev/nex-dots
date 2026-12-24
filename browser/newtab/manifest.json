@@ -1,0 +1,9 @@
+{
+    "manifest_version": 3,
+    "name": "nex-dots new tab",
+    "version": "1.0",
+    "description": "A new tab drawn in dots: the time, a search field and the places you go to.",
+    "icons": { "128": "icon.png" },
+    "chrome_url_overrides": { "newtab": "index.html" },
+    "permissions": ["topSites", "bookmarks", "search", "storage"]
+}

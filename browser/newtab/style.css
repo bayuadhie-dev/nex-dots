@@ -1,0 +1,51 @@
+@font-face { font-family: Doto; src: url(Doto.ttf); font-weight: 100 900; }
+:root { --paper: #0a0a0a; --ink: #eee; --soft: #9c9c9c; --line: #2c2c2c; --card: #131313; }
+@media (prefers-color-scheme: light) { :root { --paper: #f4f4f2; --ink: #141414; --soft: #666664; --line: #d0d0cc; --card: #fbfbfa; } }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { background: var(--paper); color: var(--ink); font: 15px/1.5 "Space Grotesk", "Inter", system-ui, sans-serif; overflow: hidden auto; }
+button, input { font: inherit; color: inherit; background: none; border: 0; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#field { position: fixed; inset: 0; width: 100%; height: 100%; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.dots, #date, #places b, dialog h1, #weather b { font-family: Doto, monospace; font-variation-settings: "ROND" 100; font-weight: 800; text-transform: uppercase; }
+
+header { position: relative; display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 18px 22px; min-height: 72px; }
+header button { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; min-height: 36px; cursor: pointer; }
+header button:hover { border-color: var(--soft); }
+#weather b { font-size: 18px; margin-right: 6px; }
+#weather { color: var(--soft); } #weather b { color: var(--ink); }
+#weather[hidden] { display: none; }
+
+main { position: relative; display: flex; flex-direction: column; align-items: center; padding: 0 24px 40px; }
+#hole { height: clamp(200px, 40vh, 440px); }          /* the clock is in the field behind it */
+#date { font-size: 22px; letter-spacing: .02em; background: var(--paper); padding: 0 14px; border-radius: 8px; }
+
+#find { position: relative; z-index: 2; width: min(620px, 100%); margin-top: 26px; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+#find:focus-within { border-color: var(--ink); }
+#find > span { font-size: 11px; }
+#q { flex: 1; min-width: 0; height: 54px; font-size: 17px; outline: none; }
+#q::placeholder { color: var(--soft); opacity: 1; }
+#hits { position: absolute; left: -1px; right: -1px; top: calc(100% + 8px); list-style: none; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+#hits li { display: flex; gap: 12px; align-items: baseline; padding: 9px 14px; border-radius: 10px; cursor: pointer; }
+#hits li span { flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#hits li small { margin-left: auto; flex: 0 1 45%; text-align: right; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#hits li[aria-selected=true] { background: var(--ink); color: var(--paper); }
+#hits li[aria-selected=true] small { color: inherit; }
+
+#places { display: grid; grid-template-columns: repeat(auto-fit, 104px); justify-content: center; gap: 12px; width: min(940px, 100%); margin-top: 34px; }
+#places a { display: grid; justify-items: center; gap: 2px; padding: 12px 8px 10px; color: var(--soft); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; text-decoration: none; font-size: 13px; transition: border-color .15s, color .15s; }
+#places a:hover, #places a:focus-visible { border-color: var(--ink); color: var(--ink); }
+#places b { font-size: 40px; line-height: 1.1; color: var(--ink); }
+#places span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+dialog { margin: auto; width: min(400px, calc(100% - 32px)); padding: 26px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+dialog::backdrop { background: color-mix(in srgb, var(--paper) 70%, transparent); }
+dialog form { display: grid; gap: 14px; }
+dialog h1 { font-size: 30px; line-height: 1; }
+dialog input[type=text] { display: block; width: 100%; height: 42px; margin-top: 6px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; }
+dialog .row { display: flex; gap: 10px; align-items: center; }
+dialog input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--ink); }
+.note, #said { color: var(--soft); font-size: 13px; } #said:empty { display: none; }
+#done { height: 42px; border-radius: 10px; background: var(--ink); color: var(--paper); cursor: pointer; }
+@media (max-height: 640px) { #hole { height: 170px; } #places { margin-top: 20px; } }

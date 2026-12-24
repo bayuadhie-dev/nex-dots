@@ -116,6 +116,14 @@ python3 ~/nex-dots/terminal/setup.py --remove
 
 Your `kitty.conf` and shell files get one marked block, btop and cava one line. A fastfetch config you had moves aside, and `--remove` puts it back.
 
+<h3><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/browser-light.svg"><img src="media/readme/browser-dark.svg" alt="In the browser" width="100%"></picture></h3>
+
+<picture><source media="(prefers-color-scheme: light)" srcset="media/newtab-light.webp"><img src="media/newtab-dark.webp" alt="The new tab page" width="100%"></picture>
+
+A new tab that is one field of dots, for Chrome and its relatives. The clock is made of the same dots; they swell under the pointer, and a click or a key sends a ring through them. Just start typing: it looks through your bookmarks and favourite sites, opens an address, or searches with your browser's own search engine. Weather if you set a city, light and dark with the system.
+
+Open `chrome://extensions`, switch on **Developer mode**, choose **Load unpacked** and pick `~/nex-dots/browser/newtab`.
+
 <h3><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/install-light.svg"><img src="media/readme/install-dark.svg" alt="Install" width="100%"></picture></h3>
 
 Made on Arch with Hyprland 0.57 (its config here is Lua, so older versions won't do) and Quickshell 0.3.
@@ -133,6 +141,7 @@ Optional:
 
 - `titlebars/build.sh` puts – □ × on every window. Run it again after each Hyprland update.
 - `terminal/setup.py` dresses the terminal, see above.
+- `browser/newtab` is a new tab page, see above.
 - `claude/connect.py` lets the notch follow Claude Code.
 - Beam listens on port 47800 (TCP), on the local network and only while it is open. With a firewall, allow that port.
 
