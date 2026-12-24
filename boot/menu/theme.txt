@@ -1,39 +1,53 @@
-# The ball of the splash, unlit, with the systems under it. The backdrop is fitted to the height, as the splash is.
+# The ball of the splash and the login screen, with the countdown as a ring around it. Made by make.py.
+# back.png is the backdrop for the height of this screen; setup.sh picks it.
 title-text: ""
 desktop-color: "#0a0a0a"
 desktop-image: "back.png"
 desktop-image-scale-method: "fitheight"
 desktop-image-h-align: "center"
-terminal-font: "Doto Regular 20"
+terminal-font: "Doto Regular 30"
 terminal-left: "10%"
 terminal-top: "10%"
 terminal-width: "80%"
 terminal-height: "80%"
 terminal-border: "0"
 
++ circular_progress {
+    id = "__timeout__"
+    left = 0
+    top = 16%
+    width = 100%
+    height = 48%
+    center_bitmap = "none.png"
+    tick_bitmap = "tick.png"
+    num_ticks = 64
+    ticks_disappear = true
+    start_angle = -64
+}
 + boot_menu {
-    left = 37%
-    top = 64%
-    width = 61%
+    left = 25%
+    top = 67%
+    width = 50%
     height = 26%
-    item_font = "Doto Regular 30"
-    item_color = "#6a6a6a"
-    selected_item_color = "#efefef"
+    item_font = "Doto Regular 40"
+    item_color = "#7a7a7a"
+    selected_item_color = "#ffffff"
+    item_pixmap_style = "line_*.png"
+    selected_item_pixmap_style = "pill_*.png"
     item_height = 40
-    item_padding = 0
-    item_spacing = 6
+    item_padding = 14
+    item_spacing = 32
     item_icon_space = 0
     icon_width = 0
     icon_height = 0
     scrollbar = false
 }
 + label {
-    id = "__timeout__"
     left = 0
-    top = 93%
+    top = 95%
     width = 100%
     align = "center"
-    font = "Doto Regular 20"
-    color = "#6a6a6a"
-    text = "%d"
+    font = "Doto Regular 30"
+    color = "#5a5a5a"
+    text = "Enter start   E edit   C console"
 }

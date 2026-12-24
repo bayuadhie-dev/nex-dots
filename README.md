@@ -135,7 +135,7 @@ Open `chrome://extensions`, switch on **Developer mode**, choose **Load unpacked
 
 One ball of dots from the power button to the desktop. It fills up while the computer starts, waits in the same place on the login screen, feels every key, and with the right password you fly through it.
 
-This part changes system files, so it is separate, optional and new. The login screen has run on one real laptop, the splash too, the menu so far only in a virtual machine; have another way in at hand the first time.
+This part changes system files, so it is separate, optional and new. All of it has run on one real laptop; have another way in at hand the first time.
 
 ```sh
 sudo ~/nex-dots/boot/setup.sh login     # the login screen, with greetd
@@ -146,6 +146,8 @@ sudo ~/nex-dots/boot/setup.sh remove    # all of it back to what you had
 ```
 
 If the login screen can't start you get a text login. <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>F3</kbd> is another one, and `plymouth.enable=0` on the kernel's line in the boot menu skips the splash.
+
+<img src="media/menu.webp" alt="The boot menu: the ball with the countdown as a ring of dots around it" width="100%">
 
 The menu is for computers that start with systemd-boot, which can't be dressed up. GRUB is put next to it and reads the same list of kernels, so updates go on as before; systemd-boot stays where it is.
 

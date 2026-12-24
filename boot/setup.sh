@@ -106,7 +106,15 @@ menu)
     grub-install --target=x86_64-efi --efi-directory="$esp" --boot-directory="$esp/nex" --bootloader-id=nex --no-nvram
     mkdir -p "$esp/nex/grub/nex"
     install -m 644 "$here/menu/grub.cfg" "$esp/nex/grub/"
-    install -m 644 "$here"/menu/theme.txt "$here"/menu/back.png "$here"/menu/*.pf2 "$esp/nex/grub/nex/"
+    rm -f "$esp"/nex/grub/nex/*
+    install -m 644 "$here"/menu/theme.txt "$here"/menu/pill_*.png "$here"/menu/line_*.png "$here"/menu/tick.png "$here"/menu/none.png "$here"/menu/*.pf2 "$esp/nex/grub/nex/"
+    # the backdrop drawn for this screen, or the nearest: the built-in screen, else the first one that is on
+    screen=$(for c in /sys/class/drm/card*-eDP-* /sys/class/drm/card*-*; do
+        [ "$(cat "$c/status" 2>/dev/null)" = connected ] && sed -n '1s/^\([0-9]*x[0-9]*\).*/\1/p' "$c/modes"; done | head -1)
+    tall=${screen#*x}
+    [ -z "$screen" ] || sed -i "s/^set gfxmode=auto/set gfxmode=$screen,auto/" "$esp/nex/grub/grub.cfg"
+    back=$(for f in "$here"/menu/back-*.png; do h=${f##*-}; h=${h%.png}; d=$((h - ${tall:-1080})); echo "${d#-} $f"; done | sort -n | head -1 | cut -d' ' -f2-)
+    install -m 644 "$back" "$esp/nex/grub/nex/back.png"
     [ -s "$esp/EFI/nex/grubx64.efi" ] || { echo "GRUB was not written. Nothing was switched."; exit 1; }
     if [ -z "$(number)" ]; then
         dev=$(basename "$(findmnt -no SOURCE "$esp")")
