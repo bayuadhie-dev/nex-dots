@@ -135,7 +135,7 @@ Open `chrome://extensions`, switch on **Developer mode**, choose **Load unpacked
 
 One ball of dots from the power button to the desktop. It fills up while the computer starts, waits in the same place on the login screen, feels every key, and with the right password you fly through it.
 
-This part changes system files, so it is separate, optional and new. It was tried in a virtual machine and against a stand-in for greetd; have another way in at hand the first time.
+This part changes system files, so it is separate, optional and new. The login screen has run on one real laptop, the splash so far only in a virtual machine; have another way in at hand the first time.
 
 ```sh
 sudo ~/nex-dots/boot/setup.sh login     # the login screen, with greetd
