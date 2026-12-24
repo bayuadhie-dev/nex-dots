@@ -89,6 +89,7 @@ splash)
     echo "You see it at the next start."
     ;;
 menu)
+    case "${2:-}" in ""|keep) ;; *) echo "Not known: menu $2. It is: $0 menu, or $0 menu keep"; exit 1;; esac
     esp=${NEX_ESP:-$(bootctl -p)}
     if [ "${2:-}" = keep ]; then
         n=$(number); [ -n "$n" ] && [ -e "$state/menu" ] || { echo "First try it: sudo $0 menu"; exit 1; }
