@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nex-dots: a desktop for Hyprland, drawn in dots</title>
+<meta name="description" content="One Quickshell shell for Hyprland, black and white, with a taskbar, a notch and thirteen things you probably haven't seen on a desktop.">
+<meta property="og:title" content="nex-dots">
+<meta property="og:description" content="A desktop for Hyprland, drawn in dots">
+<meta property="og:image" content="https://bayuadhie-dev.github.io/nex-dots/media/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/doto.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="dots" aria-hidden="true"></canvas>
+<header>
+    <a class="mark" href="#top">nex-dots</a>
+    <a class="optional" href="#install">Install</a>
+    <a href="https://github.com/bayuadhie-dev/nex-dots">GitHub</a>
+    <button id="mode" type="button">Light</button>
+</header>
+<main>
+    <section id="top" data-shape="sphere">
+        <div id="grip" tabindex="0" role="img" aria-label="A sphere of dots. Drag it, or use the arrow keys, to turn it."></div>
+        <h1>nex-dots</h1>
+        <p>A desktop for Hyprland, drawn in dots</p>
+        <div class="row"><a class="button full" href="#install">Install</a><a class="button" href="#film">Watch it move</a></div>
+    </section>
+    <section id="film" class="solid" data-shape=""><div class="wrap">
+        <video controls muted playsinline preload="none" poster="media/desktop.webp" width="1280" height="720"><source src="media/tour.mp4" type="video/mp4"></video>
+        <p style="margin-top:26px">One Quickshell shell, black and white, with a taskbar, a notch and thirteen things you probably haven't seen on a desktop. Here are eight of them.</p>
+    </div></section>
+    <section class="part" data-shape="nexus"><div>
+        <h2>Nexus</h2>
+        <p>The whole system as one live map. Every dot is a real process, and you can turn the clock back to see what was there.</p>
+        <kbd>SUPER</kbd> <kbd>Space</kbd>
+        <img src="media/nexus.webp" width="1280" height="720" loading="lazy" alt="Nexus: windows, processes and devices as a map around a sphere">
+    </div></section>
+    <section class="part" data-shape="atrium"><div>
+        <h2>Atrium</h2>
+        <p>Your windows hang in a room with a polished floor, ray traced while you look around.</p>
+        <kbd>SUPER</kbd> <kbd>Y</kbd>
+        <img src="media/atrium.webp" width="1280" height="720" loading="lazy" alt="Atrium: open windows on the walls of a room with glass balls">
+    </div></section>
+    <section class="part" data-shape="cosmos"><div>
+        <h2>Cosmos</h2>
+        <p>What fills your disk, as spheres inside spheres. Dive into a folder until you find the big one.</p>
+        <kbd>SUPER</kbd> <kbd>SHIFT</kbd> <kbd>D</kbd>
+        <img src="media/cosmos.webp" width="1280" height="720" loading="lazy" alt="Cosmos: folders as nested spheres">
+    </div></section>
+    <section class="part" data-shape="metropolis"><div>
+        <h2>Metropolis</h2>
+        <p>Running programs as a city. Tall means memory, lit means busy.</p>
+        <kbd>SUPER</kbd> <kbd>SHIFT</kbd> <kbd>M</kbd>
+        <img src="media/metropolis.webp" width="1280" height="720" loading="lazy" alt="Metropolis: programs as buildings">
+    </div></section>
+    <section class="part" data-shape="singularity"><div>
+        <h2>Singularity</h2>
+        <p>A black hole that swallows windows, and gives them back when you ask.</p>
+        <kbd>SUPER</kbd> <kbd>H</kbd>
+        <img src="media/singularity.webp" width="1280" height="720" loading="lazy" alt="Singularity: a black hole bending the desktop">
+    </div></section>
+    <section class="part" data-shape="strata"><div>
+        <h2>Strata</h2>
+        <p>Your desktops as the floors of one building. Drag a window from one to another.</p>
+        <kbd>SUPER</kbd> <kbd>A</kbd>
+        <img src="media/strata.webp" width="1280" height="720" loading="lazy" alt="Strata: desktops stacked as floors">
+    </div></section>
+    <section class="part" data-shape="xray"><div>
+        <h2>X-ray</h2>
+        <p>What is behind each window: its process, its memory, its files.</p>
+        <kbd>SUPER</kbd> <kbd>I</kbd>
+        <img src="media/xray.webp" width="1280" height="720" loading="lazy" alt="X-ray: details shown over every window">
+    </div></section>
+    <section class="part" data-shape="rewind"><div>
+        <h2>Rewind</h2>
+        <p>Your day, to scroll back through. It stays on your computer.</p>
+        <kbd>SUPER</kbd> <kbd>T</kbd>
+        <img src="media/rewind.webp" width="1280" height="720" loading="lazy" alt="Rewind: windows of the day on a timeline">
+    </div></section>
+    <section class="solid" data-shape=""><div class="wrap">
+        <h2>And five more</h2>
+        <div class="others">
+            <div><b>Melt</b><p class="soft">The desktop as liquid. Stir it.</p><kbd>SUPER</kbd> <kbd>K</kbd></div>
+            <div><b>Versus</b><p class="soft">The last two things you copied, compared.</p><kbd>SUPER</kbd> <kbd>D</kbd></div>
+            <div><b>Beam</b><p class="soft">Files to and from a phone on the same network, by QR code.</p><kbd>SUPER</kbd> <kbd>B</kbd></div>
+            <div><b>Faders</b><p class="soft">A volume fader on every window.</p><kbd>SUPER</kbd> <kbd>U</kbd></div>
+            <div><b>Cutout</b><p class="soft">Pin a live piece of any window.</p><kbd>SUPER</kbd> <kbd>O</kbd></div>
+        </div>
+    </div></section>
+    <section class="solid" data-shape=""><div class="wrap">
+        <h2>Not only the desktop</h2>
+        <div class="pair"><div><p>The terminal wears it too: kitty, the prompt, fastfetch, btop, cava and Neovim. All grey; red means something went wrong.</p><p class="soft">Switch this page between light and dark, and the pictures go with it. So do open terminals.</p></div><img data-both="terminal" src="media/terminal-dark.webp" width="1280" height="720" loading="lazy" alt="kitty with fastfetch, Neovim, btop and cava"></div>
+        <div class="pair other"><div><p>A new tab for Chrome that is one field of dots. The clock is made of the same dots, and they move under the pointer.</p></div><img data-both="newtab" src="media/newtab-dark.webp" width="1280" height="720" loading="lazy" alt="The new tab page with a clock made of dots"></div>
+        <div class="pair"><div><p>And it begins at the power button. A ball of dots fills up while the computer starts, waits for your password, and then you fly through it to the desktop.</p></div><div class="two"><img src="media/splash.webp" width="1280" height="720" loading="lazy" alt="Starting: a ball of dots, lit halfway"><img src="media/login.webp" width="1280" height="720" loading="lazy" alt="Logging in: the same ball, a name and a password"></div></div>
+    </div></section>
+    <section id="install" class="solid" data-shape=""><div class="wrap">
+        <h2>Install</h2>
+        <p style="margin-top:22px">Made on Arch with Hyprland 0.57 and Quickshell 0.3. Other distributions are untested.</p>
+        <div class="code"><pre id="lines">git clone https://github.com/bayuadhie-dev/nex-dots ~/nex-dots
+~/nex-dots/install.sh</pre><button id="copy" type="button">Copy</button></div>
+        <p>The script installs packages with pacman and links the config. What you had is moved aside, not deleted. Then log out, choose Hyprland, and press <kbd>SUPER</kbd> <kbd>/</kbd> to see every shortcut.</p>
+        <p class="soft">The terminal, the new tab and the login screen are optional. The <a href="https://github.com/bayuadhie-dev/nex-dots#readme">readme</a> tells how, and what goes over the network.</p>
+    </div></section>
+</main>
+<footer class="solid"><div class="wrap"><span>GPL-3.0 or later</span><a href="https://github.com/bayuadhie-dev/nex-dots">Source</a><a href="https://github.com/bayuadhie-dev/nex-dots/issues">Report a problem</a><span>Made with help from Claude</span></div></footer>
+<script src="dots.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
