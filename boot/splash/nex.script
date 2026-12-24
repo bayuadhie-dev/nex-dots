@@ -26,6 +26,7 @@ progress = 0;
 shown = 0;
 least = 0;
 asking = 0;
+ready = 0;
 
 fun refresh()
 {
@@ -36,7 +37,8 @@ fun refresh()
     global.least += (1 - least) * 0.004;
     if (filling) goal = Math.Max(progress, least); else goal = 1;
     if (asking) goal = 0;
-    global.shown += (goal - shown) * 0.08;
+    if (ready) { goal = 1; pace = 0.22; } else pace = 0.08;
+    global.shown += (goal - shown) * pace;
 
     unlit.SetImage(ball[f]);
     unlit.SetOpacity(intro * 0.2);
@@ -52,6 +54,9 @@ Plymouth.SetRefreshFunction(refresh);
 
 fun boot_progress(duration, value) { if (value > progress) global.progress = value; }
 Plymouth.SetBootProgressFunction(boot_progress);
+# hold.sh says so when the login screen is next: fill up, then stay like that until it is there
+fun update(status) { if (status == "nex-ready") global.ready = 1; }
+Plymouth.SetUpdateStatusFunction(update);
 fun quit()
 {
     global.progress = 1;

@@ -172,6 +172,8 @@ ShellRoot {
                 property real ring: 1
                 property real lit: 1
                 property real through: 0
+                opacity: 0
+                NumberAnimation on opacity { to: 1; duration: 300; easing.type: Easing.OutCubic }
                 fragmentShader: "ball.frag.qsb"
                 NumberAnimation on turn { from: 0; to: 2 * Math.PI; duration: 24000; loops: Animation.Infinite }
                 Behavior on lit { NumberAnimation { duration: 350; easing.type: Easing.OutCubic } }
@@ -204,8 +206,10 @@ ShellRoot {
             Item {
                 id: words
                 anchors.fill: parent
-                opacity: page.open ? 0 : 1
-                Behavior on opacity { NumberAnimation { duration: 250 } }
+                property bool here: false
+                Component.onCompleted: here = true
+                opacity: here && !page.open ? 1 : 0
+                Behavior on opacity { NumberAnimation { duration: 300 } }
 
                 Column {
                     anchors { left: parent.left; top: parent.top; margins: 36 * page.k }
