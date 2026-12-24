@@ -35,7 +35,11 @@ login)
     layout=${NEX_LAYOUT:-$(get XKBLAYOUT)}; variant=${NEX_VARIANT:-$(get XKBVARIANT)}
     case "$layout$variant" in *[!a-zA-Z0-9,_-]*) echo "Odd keyboard layout: $layout $variant"; exit 1;; esac
     sed -i "s/kb_layout = \"us\", kb_variant = \"\"/kb_layout = \"${layout:-us}\", kb_variant = \"$variant\"/" "$login/hyprland.lua"
-    tmp=$(mktemp -d); bad=$(XDG_RUNTIME_DIR=$tmp Hyprland --verify-config -c "$login/hyprland.lua" 2>&1 | tail -1); rm -r "$tmp"
+    # as the user who will run it: Hyprland refuses root
+    tmp=$(mktemp -d); as=
+    if [ "$(id -u)" = 0 ]; then chown greeter: "$tmp"; as="runuser -u greeter --"; fi
+    bad=$(cd / && $as env HOME="$tmp" XDG_RUNTIME_DIR="$tmp" Hyprland --verify-config -c "$login/hyprland.lua" 2>&1 | tail -1) || true
+    rm -r "$tmp"
     [ "$bad" = "config ok" ] || { echo "Hyprland doesn't accept the login screen's config: $bad. Nothing was switched."; exit 1; }
     if ! [ -e "$state/login" ]; then                     # what was there, once
         [ ! -e "$greetd" ] || cp -a "$greetd" "$state/greetd.toml"
