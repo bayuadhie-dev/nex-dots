@@ -1,0 +1,67 @@
+# nex-dots prompt: where you are, then dots up to the time. The dot you type after turns red when something failed.
+add_newline = true
+format = "$username$hostname$directory$git_branch$git_state$git_status$python$nodejs$rust$golang$fill$jobs$cmd_duration$time$line_break$character"
+
+[fill]
+symbol = "·"
+style = "bright-black"
+
+[username]
+format = "[$user](white)[@](bright-black)"
+
+[hostname]
+ssh_only = true
+format = "[$hostname](bold white) "
+
+[directory]
+format = "[$path](bold bright-white)[$read_only](red) "
+truncation_length = 4
+truncate_to_repo = false
+truncation_symbol = "… /"
+read_only = " locked"
+
+[git_branch]
+format = "[on](bright-black) [$branch](white) "
+
+[git_state]
+format = "[$state $progress_current/$progress_total](red) "
+
+[git_status]
+format = "([$conflicted$staged$modified$renamed$deleted$untracked$ahead_behind](white) )"
+conflicted = "[●$count conflict ](red)"
+staged = "[●$count ](bright-white)"
+modified = "[○$count ](white)"
+renamed = "[○$count ](white)"
+deleted = "[×$count ](white)"
+untracked = "[+$count ](bright-black)"
+ahead = "↑$count"
+behind = "↓$count"
+diverged = "↑$ahead_count ↓$behind_count"
+
+[python]
+format = "([$virtualenv](bright-black) )"
+
+[nodejs]
+format = "[node $version](bright-black) "
+[rust]
+format = "[rust $version](bright-black) "
+[golang]
+format = "[go $version](bright-black) "
+
+[jobs]
+format = " [$number in the background](bright-black)"
+number_threshold = 1
+
+[cmd_duration]
+format = " [$duration](white)"
+min_time = 2000
+
+[time]
+disabled = false
+format = " [$time](bright-white)"
+time_format = "%H:%M"
+
+[character]
+success_symbol = "[●](bright-white)"
+error_symbol = "[●](red)"
+vimcmd_symbol = "[○](bright-white)"

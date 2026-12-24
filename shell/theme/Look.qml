@@ -152,6 +152,9 @@ window.background .sidebar-pane > * {
                 fi
                 plasma-apply-colorscheme "$name" >/dev/null 2>&1
             fi
+            # btop, when terminal/setup.py was run (kitty, cava and Neovim follow by themselves)
+            t="$HOME/.config/btop/themes/nex.theme"
+            if [ -L "$t" ]; then ln -sfn "nex-\${3#prefer-}.theme" "$t"; pkill -USR2 -x btop; fi
             hyprctl reload >/dev/null`,
             "sh", gtkCss(dark, false), gtkCss(dark, true),
             dark ? "prefer-dark" : "prefer-light", dark ? "adw-gtk3-dark" : "adw-gtk3", dark ? "true" : "false",

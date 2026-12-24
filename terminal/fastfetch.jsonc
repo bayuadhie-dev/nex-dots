@@ -1,0 +1,29 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    // nex-dots: a sphere, then dots up to every value
+    "logo": { "type": "file", "source": "~/.config/fastfetch/nex-sphere.txt", "color": { "1": "white" }, "padding": { "top": 1, "left": 2, "right": 4 } },
+    "display": {
+        "separator": "  ",
+        "disableLinewrap": true,
+        "color": { "keys": "90", "title": "white" },
+        "key": { "width": 14 },
+        "bar": { "width": 14, "char": { "elapsed": "●", "total": "·" }, "border": { "left": "", "right": "" }, "color": { "elapsed": "white", "total": "90" } },
+        "percent": { "type": ["bar", "num", "num-color"], "color": { "green": "white", "yellow": "white", "red": "red" } }
+    },
+    "modules": [
+        "break",
+        { "type": "title", "format": "{#1}{user-name}{#}{#90}@{#}{host-name}" },
+        "break",
+        { "type": "os", "key": "system ······", "format": "{name} {arch}" },
+        { "type": "kernel", "key": "kernel ······", "format": "{release}" },
+        { "type": "wm", "key": "desktop ·····", "format": "{pretty-name} {version}" },
+        { "type": "shell", "key": "shell ·······", "format": "{pretty-name} {version}" },
+        { "type": "packages", "key": "packages ····", "format": "{all}" },
+        { "type": "uptime", "key": "on for ······", "format": "{days} d {hours} h {minutes} min" },
+        "break",
+        { "type": "cpuusage", "key": "processor ···", "format": "{avg-bar} {avg}" },
+        { "type": "memory", "key": "memory ······", "format": "{percentage-bar} {percentage}" },
+        { "type": "disk", "key": "disk ········", "folders": "/", "format": "{size-percentage-bar} {size-percentage}" },
+        "break"
+    ]
+}

@@ -100,6 +100,22 @@ Taskbar, app launcher, quick settings, calendar, notification centre, window sna
 
 <kbd>SUPER</kbd> <kbd>/</kbd> shows every shortcut. In the first minute after installing (and after a graphics driver update) Atrium and Cosmos may ask you to wait: the driver is still building their shaders. They open by themselves when it is done.
 
+<h3><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/terminal-light.svg"><img src="media/readme/terminal-dark.svg" alt="In the terminal" width="100%"></picture></h3>
+
+<picture><source media="(prefers-color-scheme: light)" srcset="media/terminal-light.webp"><img src="media/terminal-dark.webp" alt="kitty with fastfetch, Neovim, btop and cava" width="100%"></picture>
+
+kitty with dots behind the text and tabs, a prompt that runs out in dots, and matching looks for fastfetch, btop, cava, Neovim, fzf and bat. All grey; red means something went wrong. Open terminals follow the desktop between light and dark.
+
+It is optional, and comes out again as easily:
+
+```sh
+sudo pacman -S --needed kitty starship fastfetch btop cava neovim
+python3 ~/nex-dots/terminal/setup.py
+python3 ~/nex-dots/terminal/setup.py --remove
+```
+
+Your `kitty.conf` and shell files get one marked block, btop and cava one line. A fastfetch config you had moves aside, and `--remove` puts it back.
+
 <h3><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/install-light.svg"><img src="media/readme/install-dark.svg" alt="Install" width="100%"></picture></h3>
 
 Made on Arch with Hyprland 0.57 (its config here is Lua, so older versions won't do) and Quickshell 0.3.
@@ -116,6 +132,7 @@ Fonts: [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) and [Dot
 Optional:
 
 - `titlebars/build.sh` puts – □ × on every window. Run it again after each Hyprland update.
+- `terminal/setup.py` dresses the terminal, see above.
 - `claude/connect.py` lets the notch follow Claude Code.
 - Beam listens on port 47800 (TCP), on the local network and only while it is open. With a firewall, allow that port.
 

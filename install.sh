@@ -36,4 +36,4 @@ for font in "Space Grotesk" "Doto"; do
     fc-list : family | grep -q "$font" || echo "Font missing: $font. Get it from fonts.google.com and put it in ~/.local/share/fonts."
 done
 echo "Done. Log out and choose Hyprland; SUPER + / shows every shortcut."
-echo "Optional: titlebars/build.sh (– □ × on windows), claude/connect.py (Claude Code in the notch)."
+echo "Optional: titlebars/build.sh (– □ × on windows), terminal/setup.py (the terminal in the same look), claude/connect.py (Claude Code in the notch)."

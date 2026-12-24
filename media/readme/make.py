@@ -117,7 +117,7 @@ def footer():
 
 banner()
 footer()
-for slug, s in [("only-here", "Only here"), ("around-it", "And around it"), ("install", "Install"), ("yours", "Make it yours"), ("network", "On the network"), ("thanks", "Thanks")]:
+for slug, s in [("only-here", "Only here"), ("around-it", "And around it"), ("terminal", "In the terminal"), ("install", "Install"), ("yours", "Make it yours"), ("network", "On the network"), ("thanks", "Thanks")]:
     heading(slug, s)
 for s in ["Nexus", "Cosmos", "Metropolis", "Atrium", "Melt", "Singularity", "Strata", "Versus", "Beam", "Faders", "Cutout", "X-ray", "Rewind", "Notch", "Lock"]:
     label(s)

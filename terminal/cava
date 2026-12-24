@@ -1,0 +1,5 @@
+# nex-dots: the terminal's own ink, so it follows dark and light
+[color]
+background = default
+foreground = default
+gradient = 0
