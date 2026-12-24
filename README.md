@@ -1,52 +1,113 @@
-# nex-dots
+<img src="media/readme/banner.svg" alt="nex-dots: a desktop for Hyprland, drawn in dots" width="100%">
 
-A desktop for Hyprland, drawn in dots. One Quickshell shell, black and white, with a taskbar, a notch and thirteen things you probably haven't seen on a desktop.
+One Quickshell shell, black and white, with a taskbar, a notch and thirteen things you probably haven't seen on a desktop.
 
-![The desktop](media/desktop.webp)
+<img src="media/tour.webp" alt="A walk through Nexus, Metropolis, Atrium, Cosmos and Singularity" width="100%">
 
-![A walk through Nexus, Metropolis, Atrium, Cosmos and Singularity](media/tour.webp)
+<h3><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/only-here-light.svg"><img src="media/readme/only-here-dark.svg" alt="Only here" width="100%"></picture></h3>
 
-## Only here
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="media/nexus.webp" alt="Nexus"><br><br><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/nexus-light.svg"><img src="media/readme/nexus-dark.svg" alt="Nexus" height="19"></picture> &nbsp; <kbd>SUPER</kbd> <kbd>Space</kbd><br>
+The whole system as one live map. Every dot is a real process; turn the clock back to see what was there.
+</td>
+<td width="50%" valign="top">
+<img src="media/atrium.webp" alt="Atrium"><br><br><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/atrium-light.svg"><img src="media/readme/atrium-dark.svg" alt="Atrium" height="19"></picture> &nbsp; <kbd>SUPER</kbd> <kbd>Y</kbd><br>
+Your windows in a room, ray traced live.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="media/cosmos.webp" alt="Cosmos"><br><br><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/cosmos-light.svg"><img src="media/readme/cosmos-dark.svg" alt="Cosmos" height="19"></picture> &nbsp; <kbd>SUPER</kbd> <kbd>SHIFT</kbd> <kbd>D</kbd><br>
+What fills your disk, as a sky.
+</td>
+<td width="50%" valign="top">
+<img src="media/metropolis.webp" alt="Metropolis"><br><br><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/metropolis-light.svg"><img src="media/readme/metropolis-dark.svg" alt="Metropolis" height="19"></picture> &nbsp; <kbd>SUPER</kbd> <kbd>SHIFT</kbd> <kbd>M</kbd><br>
+Running programs as a city.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="media/singularity.webp" alt="Singularity"><br><br><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/singularity-light.svg"><img src="media/readme/singularity-dark.svg" alt="Singularity" height="19"></picture> &nbsp; <kbd>SUPER</kbd> <kbd>H</kbd><br>
+A black hole that swallows windows, and gives them back.
+</td>
+<td width="50%" valign="top">
+<img src="media/strata.webp" alt="Strata"><br><br><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/strata-light.svg"><img src="media/readme/strata-dark.svg" alt="Strata" height="19"></picture> &nbsp; <kbd>SUPER</kbd> <kbd>A</kbd><br>
+Your desktops as floors of one building.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="media/xray.webp" alt="X-ray"><br><br><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/x-ray-light.svg"><img src="media/readme/x-ray-dark.svg" alt="X-ray" height="19"></picture> &nbsp; <kbd>SUPER</kbd> <kbd>I</kbd><br>
+What is behind each window: process, memory, files.
+</td>
+<td width="50%" valign="top">
+<img src="media/rewind.webp" alt="Rewind"><br><br><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/rewind-light.svg"><img src="media/readme/rewind-dark.svg" alt="Rewind" height="19"></picture> &nbsp; <kbd>SUPER</kbd> <kbd>T</kbd><br>
+Your day, to scroll back through.
+</td>
+</tr>
+</table>
 
-| | Keys | |
-|---|---|---|
-| **Nexus** | `SUPER + Space` | The whole system as one live map. Every dot is a real process; turn the clock back to see what was there |
-| **Cosmos** | `SUPER + SHIFT + D` | What fills your disk, as a sky |
-| **Metropolis** | `SUPER + SHIFT + M` | Running programs as a city |
-| **Atrium** | `SUPER + Y` | Your windows in a room, ray traced live |
-| **Melt** | `SUPER + K` | The desktop as liquid |
-| **Singularity** | `SUPER + H` | A black hole that swallows windows, and gives them back |
-| **Strata** | `SUPER + A` | Your desktops as floors of one building |
-| **Versus** | `SUPER + D` | The last two things you copied, compared |
-| **Beam** | `SUPER + B` | Files to and from a phone on the same network, by QR code |
-| **Faders** | `SUPER + U` | A volume fader on every window |
-| **Cutout** | `SUPER + O` | Pin a live piece of any window |
-| **X-ray** | `SUPER + I` | What is behind each window: process, memory, files |
-| **Rewind** | `SUPER + T` | Your day, to scroll back through |
+<table>
+<tr>
+<td><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/melt-light.svg"><img src="media/readme/melt-dark.svg" alt="Melt" height="19"></picture></td>
+<td><kbd>SUPER</kbd> <kbd>K</kbd></td>
+<td>The desktop as liquid.</td>
+</tr>
+<tr>
+<td><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/versus-light.svg"><img src="media/readme/versus-dark.svg" alt="Versus" height="19"></picture></td>
+<td><kbd>SUPER</kbd> <kbd>D</kbd></td>
+<td>The last two things you copied, compared.</td>
+</tr>
+<tr>
+<td><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/beam-light.svg"><img src="media/readme/beam-dark.svg" alt="Beam" height="19"></picture></td>
+<td><kbd>SUPER</kbd> <kbd>B</kbd></td>
+<td>Files to and from a phone on the same network, by QR code.</td>
+</tr>
+<tr>
+<td><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/faders-light.svg"><img src="media/readme/faders-dark.svg" alt="Faders" height="19"></picture></td>
+<td><kbd>SUPER</kbd> <kbd>U</kbd></td>
+<td>A volume fader on every window.</td>
+</tr>
+<tr>
+<td><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/cutout-light.svg"><img src="media/readme/cutout-dark.svg" alt="Cutout" height="19"></picture></td>
+<td><kbd>SUPER</kbd> <kbd>O</kbd></td>
+<td>Pin a live piece of any window.</td>
+</tr>
+</table>
 
-| Nexus | Atrium |
-|---|---|
-| ![Nexus](media/nexus.webp) | ![Atrium](media/atrium.webp) |
-| **Metropolis** | **Cosmos** |
-| ![Metropolis](media/metropolis.webp) | ![Cosmos](media/cosmos.webp) |
-| **Singularity** | **Strata** |
-| ![Singularity](media/singularity.webp) | ![Strata](media/strata.webp) |
-| **X-ray** | **Rewind** |
-| ![X-ray](media/xray.webp) | ![Rewind](media/rewind.webp) |
-| **Notch** | **Lock screen** |
-| ![Notch](media/notch.webp) | ![Lock screen](media/lock.webp) |
+<h3><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/around-it-light.svg"><img src="media/readme/around-it-dark.svg" alt="And around it" width="100%"></picture></h3>
 
-The **notch** shows music with lyrics, weather, messages you can answer, a pomodoro timer, reminders, screen time, a shelf for files, developer services and Claude Code.
-Around it: taskbar, app launcher, quick settings, calendar, notification centre, window snapping, Alt+Tab, task view, clipboard history, screenshots, screen recording, lock screen and a settings window.
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="media/notch.webp" alt="Notch"><br><br><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/notch-light.svg"><img src="media/readme/notch-dark.svg" alt="Notch" height="19"></picture><br>
 
-`SUPER + /` shows every shortcut. In the first minute after installing (and after a graphics driver update) Atrium and Cosmos may ask you to wait: the driver is still building their shaders. They open by themselves when it is done.
+Music with lyrics, weather, messages you can answer, a pomodoro timer, reminders, screen time, a shelf for files, developer services and Claude Code.
+</td>
+<td width="50%" valign="top">
+<img src="media/lock.webp" alt="Lock"><br><br><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/lock-light.svg"><img src="media/readme/lock-dark.svg" alt="Lock" height="19"></picture><br>
 
-## Install
+The lock screen: the time, the weather, what is playing, and how the computer is doing.
+</td>
+</tr>
+</table>
+
+<img src="media/desktop.webp" alt="The desktop" width="100%">
+
+Taskbar, app launcher, quick settings, calendar, notification centre, window snapping, Alt+Tab, task view, clipboard history, screenshots, screen recording and a settings window.
+
+<kbd>SUPER</kbd> <kbd>/</kbd> shows every shortcut. In the first minute after installing (and after a graphics driver update) Atrium and Cosmos may ask you to wait: the driver is still building their shaders. They open by themselves when it is done.
+
+<h3><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/install-light.svg"><img src="media/readme/install-dark.svg" alt="Install" width="100%"></picture></h3>
 
 Made on Arch with Hyprland 0.57 (its config here is Lua, so older versions won't do) and Quickshell 0.3.
 
-    git clone https://github.com/bayuadhie-dev/nex-dots ~/nex-dots
-    ~/nex-dots/install.sh
+```sh
+git clone https://github.com/bayuadhie-dev/nex-dots ~/nex-dots
+~/nex-dots/install.sh
+```
 
 The script installs packages with pacman and links `hypr` and `shell` into `~/.config`. A config you already have is moved aside, not deleted. Keep the folder where it is afterwards.
 
@@ -58,32 +119,34 @@ Optional:
 - `claude/connect.py` lets the notch follow Claude Code.
 - Beam listens on port 47800 (TCP), on the local network and only while it is open. With a firewall, allow that port.
 
-## Make it yours
+<h3><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/yours-light.svg"><img src="media/readme/yours-dark.svg" alt="Make it yours" width="100%"></picture></h3>
 
 Most things are in the settings window. For the rest, make these files; git never touches them:
 
 `~/.config/nex-dots/keys.lua`, names as in `hypr/nex/keys.lua`:
 
-    return { terminal = "SUPER + T", rewind = false }
+```lua
+return { terminal = "SUPER + T", rewind = false }
+```
 
 `~/.config/nex-dots/user.lua`, runs last, any Hyprland Lua:
 
-    hl.monitor({ output = "DP-1", mode = "2560x1440@144", position = "0x0", scale = 1 })
-
-## What goes over the network
-
-Weather comes from open-meteo.com and lyrics from lrclib.net, which gets the title and artist. For the weather where you are, ipapi.co is asked for your rough location; set a city in the settings to avoid that. Rewind, screen time and everything Nexus shows stay on your computer.
-
-## Changing the theme
+```lua
+hl.monitor({ output = "DP-1", mode = "2560x1440@144", position = "0x0", scale = 1 })
+```
 
 Light and dark also apply to GTK and KDE apps: the shell writes its own `gtk.css`. One you had is kept beside it as `gtk.css.before-nex`.
 
-## Thanks
+<h3><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/network-light.svg"><img src="media/readme/network-dark.svg" alt="What goes over the network" width="100%"></picture></h3>
+
+Weather comes from open-meteo.com and lyrics from lrclib.net, which gets the title and artist. For the weather where you are, ipapi.co is asked for your rough location; set a city in the settings to avoid that. Rewind, screen time and everything Nexus shows stay on your computer.
+
+<h3><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/thanks-light.svg"><img src="media/readme/thanks-dark.svg" alt="Thanks" width="100%"></picture></h3>
 
 [Hyprland](https://hyprland.org) and [hyprland-plugins](https://github.com/hyprwm/hyprland-plugins) (`titlebars/hyprbars-nex.patch` changes its hyprbars), [Quickshell](https://quickshell.org), [Material Symbols](https://fonts.google.com/icons), [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme), Space Grotesk and Doto.
 
 Made with help from Claude.
 
-## License
-
 [GPL-3.0 or later](LICENSE). `titlebars/hyprbars-nex.patch` changes hyprbars, which is BSD-3-Clause, and stays under that license.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="media/readme/footer-light.svg"><img src="media/readme/footer-dark.svg" alt="" width="100%"></picture>
