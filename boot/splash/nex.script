@@ -1,0 +1,110 @@
+# nex: a turning ball of dots, lit from the bottom up as the computer starts.
+# The login screen (../login) has the same ball in the same place.
+
+W = Window.GetWidth();
+H = Window.GetHeight();
+X0 = Window.GetX();
+Y0 = Window.GetY();
+s = H / 1080;
+Window.SetBackgroundTopColor(0.039, 0.039, 0.039);
+Window.SetBackgroundBottomColor(0.039, 0.039, 0.039);
+
+FRAMES = 50;
+size = Math.Int(H * 0.19 * 2 * 1.04);                  # radius 0.19 of the height, as in login/shell.qml
+left = X0 + Math.Int(W / 2 - size / 2);
+top  = Y0 + Math.Int(H * 0.40 - size / 2);
+for (i = 0; i < FRAMES; i++) ball[i] = Image("ball-" + i + ".png").Scale(size, size);
+
+unlit = Sprite();
+lit = Sprite();
+unlit.SetPosition(left, top, 1);
+
+mode = Plymouth.GetMode();
+filling = (mode == "boot" || mode == "updates" || mode == "system-upgrade" || mode == "firmware-upgrade");
+t = 0;
+progress = 0;
+shown = 0;
+least = 0;
+asking = 0;
+
+fun refresh()
+{
+    global.t += 1 / 50;
+    f = Math.Int(t * 25) % FRAMES;
+    intro = Math.Min(1, t / 0.6);
+    # Plymouth guesses from the last start and knows nothing the first time: never slower than this
+    global.least += (1 - least) * 0.004;
+    if (filling) goal = Math.Max(progress, least); else goal = 1;
+    if (asking) goal = 0;
+    global.shown += (goal - shown) * 0.08;
+
+    unlit.SetImage(ball[f]);
+    unlit.SetOpacity(intro * 0.2);
+    h = Math.Int(size * (0.02 + 0.96 * shown));
+    if (h > 0)
+    {
+        lit.SetImage(ball[f].Crop(0, size - h, size, h));
+        lit.SetPosition(left, top + size - h, 2);
+        lit.SetOpacity(intro);
+    }
+}
+Plymouth.SetRefreshFunction(refresh);
+
+fun boot_progress(duration, value) { if (value > progress) global.progress = value; }
+Plymouth.SetBootProgressFunction(boot_progress);
+fun quit()
+{
+    global.progress = 1;
+    global.shown = 1;
+    refresh();
+}
+Plymouth.SetQuitFunction(quit);
+
+# -- Words under the ball: what is asked, what happened --
+fun say(sprite, text, y, light)
+{
+    image = Image.Text(text, light, light, light, 1, "Space Grotesk " + Math.Int(15 * s));
+    sprite.SetImage(image);
+    sprite.SetPosition(X0 + Math.Int(W / 2 - image.GetWidth() / 2), Y0 + Math.Int(y), 5);
+    sprite.SetOpacity(1);
+}
+ask = Sprite();
+note = Sprite();
+answer = Sprite();
+dot = Image("dot.png").Scale(Math.Int(12 * s), Math.Int(12 * s));
+dots = 0;
+
+fun password(prompt, count)
+{
+    global.asking = 1;
+    say(ask, prompt, H * 0.64, 0.64);
+    step = Math.Int(22 * s);
+    if (count > 32) count = 32;
+    for (i = 0; i < count || i < dots; i++)
+    {
+        if (i >= dots) global.pips[i] = Sprite(dot);
+        pips[i].SetPosition(X0 + Math.Int(W / 2 - count * step / 2 + i * step + 5 * s), Y0 + Math.Int(H * 0.70), 5);
+        if (i < count) pips[i].SetOpacity(1); else pips[i].SetOpacity(0);
+    }
+    if (count > dots) global.dots = count;
+}
+Plymouth.SetDisplayPasswordFunction(password);
+fun question(prompt, entry)
+{
+    global.asking = 1;
+    say(ask, prompt, H * 0.64, 0.64);
+    say(answer, entry + "_", H * 0.695, 0.94);
+}
+Plymouth.SetDisplayQuestionFunction(question);
+fun normal()
+{
+    global.asking = 0;
+    ask.SetOpacity(0);
+    answer.SetOpacity(0);
+    for (i = 0; i < dots; i++) pips[i].SetOpacity(0);
+}
+Plymouth.SetDisplayNormalFunction(normal);
+fun message(text) { say(note, text, H * 0.88, 0.64); }
+Plymouth.SetMessageFunction(message);
+fun no_message(text) { note.SetOpacity(0); }
+Plymouth.SetHideMessageFunction(no_message);

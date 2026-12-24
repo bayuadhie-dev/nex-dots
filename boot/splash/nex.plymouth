@@ -1,0 +1,9 @@
+[Plymouth Theme]
+Name=nex
+Description=A ball of dots that fills up while the computer starts
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/nex
+ScriptFile=/usr/share/plymouth/themes/nex/nex.script
+ConsoleLogBackgroundColor=0x0a0a0a

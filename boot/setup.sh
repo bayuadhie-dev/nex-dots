@@ -1,0 +1,77 @@
+#!/bin/sh
+# From the power button to the desktop in dots. Needs root, and shows from the next start on.
+#   sudo boot/setup.sh login     the login screen (greetd)
+#   sudo boot/setup.sh splash    the picture while starting (Plymouth); makes the boot image again
+#   sudo boot/setup.sh remove    both back to what you had
+# If something goes wrong: Ctrl+Alt+F3 is a text login. For the splash, add plymouth.enable=0 to the kernel's line in the boot menu.
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+root=${NEX_ROOT:-}                                       # another root, to try this script without touching the system
+[ -n "$root" ] || [ "$(id -u)" = 0 ] || { echo "Run it with sudo: sudo $0 ${1:-login}"; exit 1; }
+state=$root/var/lib/nex-dots; login=$root/usr/share/nex-login; theme=$root/usr/share/plymouth/themes/nex
+greetd=$root/etc/greetd/config.toml; dm=$root/etc/systemd/system/display-manager.service
+umask 022
+
+image() {
+    if command -v reinstall-kernels >/dev/null; then reinstall-kernels
+    elif command -v mkinitcpio >/dev/null; then
+        grep -Eq '^HOOKS=.*plymouth' "$root/etc/mkinitcpio.conf" || echo "Put plymouth in HOOKS in /etc/mkinitcpio.conf (after udev or systemd), then run mkinitcpio -P again."
+        mkinitcpio -P
+    elif command -v dracut >/dev/null; then dracut --regenerate-all --force
+    else echo "Make your boot image again to see the change."; fi
+}
+
+case "${1:-}" in
+login)
+    for c in qs Hyprland; do command -v $c >/dev/null || { echo "Missing: $c. Run install.sh first."; exit 1; }; done
+    command -v greetd >/dev/null || pacman -S --needed greetd
+    id greeter >/dev/null
+    mkdir -p "$state" "$login" "$root/etc/greetd" "$root/var/cache/nex-login"
+    install -m 644 "$here"/login/*.qml "$here"/login/*.qsb "$here"/login/*.lua "$here"/login/Doto* "$login/"
+    install -m 755 "$here"/login/*.sh "$login/"
+    [ -n "$root" ] || chown greeter: /var/cache/nex-login
+    # the keyboard you type your password on
+    get() { sed -n "s/^$1=//p" "$root/etc/vconsole.conf" 2>/dev/null | tr -d "\"'" | tail -1; }
+    layout=${NEX_LAYOUT:-$(get XKBLAYOUT)}; variant=${NEX_VARIANT:-$(get XKBVARIANT)}
+    case "$layout$variant" in *[!a-zA-Z0-9,_-]*) echo "Odd keyboard layout: $layout $variant"; exit 1;; esac
+    sed -i "s/kb_layout = \"us\", kb_variant = \"\"/kb_layout = \"${layout:-us}\", kb_variant = \"$variant\"/" "$login/hyprland.lua"
+    tmp=$(mktemp -d); bad=$(XDG_RUNTIME_DIR=$tmp Hyprland --verify-config -c "$login/hyprland.lua" 2>&1 | tail -1); rm -r "$tmp"
+    [ "$bad" = "config ok" ] || { echo "Hyprland doesn't accept the login screen's config: $bad. Nothing was switched."; exit 1; }
+    if ! [ -e "$state/login" ]; then                     # what was there, once
+        [ ! -e "$greetd" ] || cp -a "$greetd" "$state/greetd.toml"
+        if [ -L "$dm" ]; then basename "$(readlink "$dm")"; else echo none; fi >"$state/login"
+    fi
+    printf '# written by nex-dots, boot/setup.sh\n[terminal]\nvt = 1\n\n[default_session]\ncommand = "/usr/share/nex-login/start.sh"\nuser = "greeter"\n' >"$greetd"
+    was=$(cat "$state/login")
+    [ "$was" = none ] || [ "$was" = greetd.service ] || systemctl disable "$was"
+    systemctl enable greetd.service
+    echo "The login screen is set, with the keyboard layout ${layout:-us}${variant:+ ($variant)}. Another one: sudo NEX_LAYOUT=de $0 login"
+    echo "You see it at the next start."
+    ;;
+splash)
+    command -v plymouth-set-default-theme >/dev/null || pacman -S --needed plymouth
+    [ -e "$here/splash/ball-0.png" ] || { echo "The pictures are missing: python3 $here/splash/make.py"; exit 1; }
+    mkdir -p "$state" "$theme"
+    install -m 644 "$here"/splash/*.png "$here"/splash/nex.script "$here"/splash/nex.plymouth "$theme/"
+    [ -e "$state/splash" ] || plymouth-set-default-theme >"$state/splash"
+    plymouth-set-default-theme nex
+    image
+    grep -qw splash "$root/proc/cmdline" 2>/dev/null || echo "The kernel's line has no 'splash' yet. Add 'quiet splash' to it in your boot loader's settings."
+    echo "You see it at the next start."
+    ;;
+remove)
+    if [ -e "$state/login" ]; then
+        was=$(cat "$state/login")
+        if [ -e "$state/greetd.toml" ]; then cp -a "$state/greetd.toml" "$greetd"; else rm -f "$greetd"; fi
+        if [ "$was" != greetd.service ]; then systemctl disable greetd.service; [ "$was" = none ] || systemctl enable "$was"; fi
+        rm -r "$login" "$state/login"; rm -f "$state/greetd.toml"
+        echo "The login screen is what it was: $was"
+    fi
+    if [ -e "$state/splash" ]; then
+        plymouth-set-default-theme "$(cat "$state/splash")"
+        rm -r "$theme" "$state/splash"
+        image
+    fi
+    ;;
+*) sed -n '2,6p' "$0" | cut -c3-; exit 1;;
+esac

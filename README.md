@@ -1,6 +1,6 @@
 <img src="media/readme/banner.svg" alt="nex-dots: a desktop for Hyprland, drawn in dots" width="100%">
 
-One Quickshell shell, black and white, with a taskbar, a notch and thirteen things you probably haven't seen on a desktop.
+One Quickshell shell, black and white, with a taskbar, a notch and thirteen things you probably haven't seen on a desktop. [See it on its own page](https://bayuadhie-dev.github.io/nex-dots/).
 
 <img src="media/tour.webp" alt="A walk through Nexus, Metropolis, Atrium, Cosmos and Singularity" width="100%">
 
@@ -124,6 +124,27 @@ A new tab that is one field of dots, for Chrome and its relatives. The clock is 
 
 Open `chrome://extensions`, switch on **Developer mode**, choose **Load unpacked** and pick `~/nex-dots/browser/newtab`.
 
+<h3><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/boot-light.svg"><img src="media/readme/boot-dark.svg" alt="From the first second" width="100%"></picture></h3>
+
+<table>
+<tr>
+<td width="50%"><img src="media/splash.webp" alt="Starting: a ball of dots, lit halfway"></td>
+<td width="50%"><img src="media/login.webp" alt="Logging in: the same ball, a name and a password"></td>
+</tr>
+</table>
+
+One ball of dots from the power button to the desktop. It fills up while the computer starts, waits in the same place on the login screen, feels every key, and with the right password you fly through it.
+
+This part changes system files, so it is separate, optional and new. It was tried in a virtual machine and against a stand-in for greetd; have another way in at hand the first time.
+
+```sh
+sudo ~/nex-dots/boot/setup.sh login     # the login screen, with greetd
+sudo ~/nex-dots/boot/setup.sh splash    # the picture while starting, with Plymouth
+sudo ~/nex-dots/boot/setup.sh remove    # both back to what you had
+```
+
+If the login screen can't start you get a text login. <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>F3</kbd> is another one, and `plymouth.enable=0` on the kernel's line in the boot menu skips the splash.
+
 <h3><picture><source media="(prefers-color-scheme: light)" srcset="media/readme/install-light.svg"><img src="media/readme/install-dark.svg" alt="Install" width="100%"></picture></h3>
 
 Made on Arch with Hyprland 0.57 (its config here is Lua, so older versions won't do) and Quickshell 0.3.
@@ -142,6 +163,7 @@ Optional:
 - `titlebars/build.sh` puts – □ × on every window. Run it again after each Hyprland update.
 - `terminal/setup.py` dresses the terminal, see above.
 - `browser/newtab` is a new tab page, see above.
+- `boot/setup.sh` changes the splash and the login screen, see above.
 - `claude/connect.py` lets the notch follow Claude Code.
 - Beam listens on port 47800 (TCP), on the local network and only while it is open. With a firewall, allow that port.
 
